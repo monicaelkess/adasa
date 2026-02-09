@@ -1,0 +1,190 @@
+<main class="blog-details py-5  ">
+
+  <div *ngIf="loading" class="container py-5 text-center text-white-50">
+    Loading...
+  </div>
+
+  <article *ngIf="!loading && post" class="bg-page">
+
+    <!-- HERO -->
+    <header class="hero">
+      <img class="hero-img" [src]="post.image" [alt]="post.title" />
+      <div class="hero-grad"></div>
+
+      <!-- Breadcrumb -->
+      <div class="container hero-top py-5">
+        <nav class="crumb">
+          <a routerLink="/" class="crumb-link"><i class="fa-solid fa-home"></i></a>
+          <i class="fa-solid fa-chevron-left crumb-sep"></i>
+          <a routerLink="/blogs" class="crumb-link">المدونة</a>
+          <i class="fa-solid fa-chevron-left crumb-sep"></i>
+          <span class="crumb-active">{{ post.category }}</span>
+        </nav>
+      </div>
+
+      <!-- Bottom info -->
+      <div class="container hero-bottom">
+        <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+          <a class="btn btn-warning btn-sm fw-bold px-3 rounded-pill" routerLink="/blogs">
+            {{ post.category }}
+          </a>
+
+          <div class="meta d-flex flex-wrap gap-3">
+            <span><i class="fa-regular fa-calendar"></i> {{ post.date }}</span>
+            <span><i class="fa-regular fa-clock"></i> {{ post.readTime }}</span>
+          </div>
+        </div>
+
+        <h1 class="hero-title">{{ post.title }}</h1>
+
+        <div class="author-card">
+          <img [src]="post.author.avatar" [alt]="post.author.name" />
+          <div>
+            <div class="fw-bold">{{ post.author.name }}</div>
+            <div class="text-white-50 small">{{ post.author.role }}</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- BODY -->
+    <section class="container py-5">
+      <div class="row g-4">
+
+        <!-- Content -->
+        <div class="col-lg-8 order-2 order-lg-1">
+          <div class="quote-box mb-4">
+            <p class="mb-0 fst-italic">
+              "{{ post.excerpt }}"
+            </p>
+          </div>
+
+          <div class="content">
+            <ng-container *ngFor="let b of blocks">
+              <h2 *ngIf="b.type === 'h2'" [attr.id]="b.id" class="content-h2">
+                <span class="h2-icon"><i class="fa-solid fa-camera"></i></span>
+                {{ b.text }}
+              </h2>
+
+              <p *ngIf="b.type === 'p'" class="content-p">
+                {{ b.text }}
+              </p>
+            </ng-container>
+
+          </div>
+
+          <!-- Tags -->
+          <div class="box mt-5">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <span class="box-icon"><i class="fa-solid fa-tags"></i></span>
+              <h5 class="mb-0">الوسوم</h5>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+              <span *ngFor="let t of post.tags" class="tag">#{{ t }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="col-lg-4 order-1 order-lg-2">
+          <div class="sticky">
+
+            <div class="box">
+              <div class="d-flex align-items-center gap-2 mb-3">
+                <span class="box-icon"><i class="fa-solid fa-list"></i></span>
+                <h5 class="mb-0">محتويات المقال</h5>
+              </div>
+
+              <div class="d-flex flex-column gap-2">
+                <a *ngFor="let item of toc" class="toc-link" href="" (click)="goToSection($event, item.id)">
+                  <span class="toc-num">{{ item.index }}</span>
+                  <span class="small">{{ item.title }}</span>
+                </a>
+
+
+              </div>
+
+            </div>
+
+            <div class="box">
+              <div class="row g-3">
+                <div class="col-6">
+                  <div class="mini text-center">
+                    <i class="fa-regular fa-clock"></i>
+                    <div class="fw-bold small mt-2">{{ post.readTime }}</div>
+                    <div class="text-white-50 small">وقت القراءة</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="mini text-center">
+                    <i class="fa-regular fa-calendar"></i>
+                    <div class="fw-bold small mt-2">{{ post.date }}</div>
+                    <div class="text-white-50 small">تاريخ النشر</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+  </article>
+
+  <div *ngIf="!loading && !post" class="container py-5">
+    <div class="alert alert-warning">المقال غير موجود.</div>
+  </div>
+  
+</main>
+<section class="related-section px-5 pb-5" *ngIf="relatedPosts.length > 0">
+  <div class="px-5">
+  <div class="related-divider mb-4"></div>
+  <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
+    <div class="d-flex align-items-center gap-3">
+      <span class="related-icon">
+        <i class="fa-solid fa-images"></i>
+      </span>
+
+      <div>
+        <h2 class="h4 fw-bold text-white mb-1">مقالات قد تعجبك</h2>
+        <p class="text-white-50 small mb-0">استكشف المزيد من المحتوى المميز</p>
+      </div>
+    </div>
+
+    <a routerLink="/blogs" class="d-none d-sm-inline-flex align-items-center gap-2 related-all">
+      عرض الكل
+      <i class="fa-solid fa-arrow-left"></i>
+    </a>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-sm-6 col-lg-4" *ngFor="let rp of relatedPosts">
+      <a class="related-card d-block text-decoration-none" [routerLink]="['/blogs', rp.id]">
+        <div class="related-img">
+          <img [src]="rp.image" [alt]="rp.title" />
+          <div class="related-img-grad"></div>
+          <span class="related-badge">{{ rp.category }}</span>
+        </div>
+
+        <div class="p-3 p-md-4">
+          <h3 class="related-title mb-3">
+            {{ rp.title }}
+          </h3>
+
+          <div class="d-flex align-items-center justify-content-between small text-white-50">
+            <span class="d-inline-flex align-items-center gap-2">
+              <img class="related-avatar" [src]="rp.author.avatar" [alt]="rp.author.name" />
+              {{ rp.author.name }}
+            </span>
+
+            <span>{{ rp.readTime }}</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+  </div>
+</section>

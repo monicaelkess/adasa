@@ -1,0 +1,443 @@
+body {
+    background-color: #0a0a0a;
+    color: #e0e0e0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.hero-bg {
+    background: #0a0a0a;
+    position: relative;
+    overflow: hidden;
+}
+
+.grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(38, 38, 38, 0.5) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(38, 38, 38, 0.5) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+}
+
+.glow-orange {
+    position: absolute;
+    top: 5rem;
+    left: 5rem;
+    width: 18rem;
+    height: 18rem;
+    background: rgba(249, 115, 22, 0.2);
+    border-radius: 9999px;
+    filter: blur(100px);
+    opacity: 0.3;
+}
+
+.glow-yellow {
+    position: absolute;
+    bottom: 5rem;
+    right: 5rem;
+    width: 24rem;
+    height: 24rem;
+    background: rgba(234, 179, 8, 0.1);
+    border-radius: 9999px;
+    filter: blur(120px);
+    opacity: 0.3;
+}
+
+.section-label {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #f97316;
+}
+
+.gradient-text {
+    background: linear-gradient(to right, #f97316, #eab308);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.text-orange {
+    color: #f97316;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+    transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    border-color: rgba(249, 115, 22, 0.3);
+}
+
+.pulse-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    background-color: #f97316;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: scale(1.6);
+    }
+}
+
+@media (max-width: 768px) {
+
+    .glow-orange,
+    .glow-yellow {
+        width: 12rem;
+        height: 12rem;
+    }
+
+    .glow-orange {
+        top: 3rem;
+        left: 2rem;
+    }
+
+    .glow-yellow {
+        bottom: 3rem;
+        right: 2rem;
+    }
+}
+
+.section-bg {
+    background-color: #111111;
+    border-top: 1px solid #262626;
+    border-bottom: 1px solid #262626;
+}
+
+.value-card {
+    background-color: #161616;
+    border: 1px solid #262626;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    height: 100%;
+}
+
+.value-card:hover {
+    border-color: rgba(249, 115, 22, 0.3);
+    transform: translateY(-6px);
+}
+
+.value-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom right, #f97316, #eab308);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 0;
+}
+
+.value-card:hover::before {
+    opacity: 0.1;
+}
+
+.value-icon {
+    font-size: 2.5rem;
+    color: #f97316;
+    margin-bottom: 1rem;
+    display: block;
+    position: relative;
+    z-index: 1;
+}
+
+.value-title {
+    font-size: 1.125rem;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 0.5rem;
+    transition: color 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.value-card:hover .value-title {
+    color: #f97316;
+}
+
+.value-desc {
+    color: #a0a0a0;
+    font-size: 0.875rem;
+    position: relative;
+    z-index: 1;
+}
+
+.gradient-bar {
+    width: 0.375rem;
+    height: 2rem;
+    border-radius: 9999px;
+    margin: 0 0.75rem;
+}
+
+.bar-orange-yellow {
+    background: linear-gradient(to bottom, #f97316, #eab308);
+}
+
+.bar-yellow-orange {
+    background: linear-gradient(to bottom, #eab308, #f97316);
+}
+
+.cta-section {
+    background: linear-gradient(to bottom right, #ea580c, #f97316, #eab308);
+    position: relative;
+    overflow: hidden;
+    padding: 5rem 0;
+}
+
+.glow-blob-1 {
+    position: absolute;
+    top: 2.5rem;
+    right: 2.5rem;
+    width: 16rem;
+    height: 16rem;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 9999px;
+    filter: blur(100px);
+    opacity: 0.3;
+}
+
+.glow-blob-2 {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 2.5rem;
+    width: 12rem;
+    height: 12rem;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 9999px;
+    filter: blur(80px);
+    opacity: 0.3;
+}
+
+.btn-primary-cta {
+    background-color: #0a0a0a;
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 1rem 2rem;
+    border-radius: 0.75rem;
+    transition: all 0.3s ease;
+}
+
+.btn-primary-cta:hover {
+    background-color: #171717;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn-outline-cta {
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    color: white;
+    font-weight: 600;
+    padding: 1rem 2rem;
+    border-radius: 0.75rem;
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-cta:hover {
+    background-color: white;
+    color: #0a0a0a;
+    border-color: white;
+}
+
+@media (max-width: 576px) {
+
+    .glow-blob-1,
+    .glow-blob-2 {
+        width: 10rem;
+        height: 10rem;
+    }
+
+    .glow-blob-1 {
+        top: 1.5rem;
+        right: 1.5rem;
+    }
+
+    .glow-blob-2 {
+        bottom: 1.5rem;
+        left: 1.5rem;
+    }
+}
+.team-section {
+  background-color: #0a0a0a;
+  padding: 80px 0;
+  color: white;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+.section-head {
+  margin-bottom: 60px;
+}
+
+.section-label {
+  display: inline-block;
+  background: #f97316;
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 50px;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+  color: white;
+}
+
+.section-desc {
+  font-size: 1.15rem;
+  color: #a0a0a0;
+  max-width: 680px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Grid */
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+@media (min-width: 640px) {
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .team-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Card */
+.team-card {
+  background: #111111;
+  border-radius: 16px;
+  padding: 32px 24px;
+  text-align: center;
+  border: 1px solid #1f1f1f;
+  transition: all 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.team-card:hover {
+  transform: translateY(-12px);
+  border-color: #f97316;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Avatar */
+.avatar-wrap {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 24px;
+}
+
+.avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #1f1f1f;
+  transition: all 0.3s ease;
+}
+
+.team-card:hover .avatar {
+  border-color: #f97316;
+}
+
+/* Verified badge */
+.verified {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  width: 28px;
+  height: 28px;
+  background: #f97316;
+  color: white;
+  border-radius: 50%;
+  border: 3px solid #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Name & Role */
+.name {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: white;
+}
+
+.role {
+  font-size: 0.95rem;
+  color: #f97316;
+  font-weight: 500;
+  margin-bottom: 24px;
+}
+
+/* Social buttons */
+.social {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.social-btn {
+  width: 44px;
+  height: 44px;
+  background: #1f1f1f;
+  border-radius: 10px;
+  color: #888;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: all 0.25s ease;
+  text-decoration: none;
+}
+
+.social-btn:hover {
+  transform: translateY(-3px);
+  color: white;
+}
+
+.social-btn.is-x:hover     { background: #000000; }
+.social-btn.is-gh:hover    { background: #333333; }
+.social-btn.is-in:hover    { background: #0a66c2; }

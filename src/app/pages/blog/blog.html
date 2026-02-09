@@ -1,0 +1,165 @@
+<main class="blog-page pt-5">
+    <section class="blog-hero py-5 position-relative overflow-hidden">
+        <div class="hero-grid"></div>
+        <div class="hero-blobs">
+            <span class="blob blob-1"></span>
+            <span class="blob blob-2"></span>
+        </div>
+
+        <div class="container text-center position-relative">
+            <span class="badge hero-badge px-3 py-2 rounded-pill mb-3">
+                <i class="fa-regular fa-newspaper me-2"></i> مدونتنا
+            </span>
+
+            <h1 class="display-5 fw-black text-white mb-3">
+                استكشف <span class="text-gradient">مقالاتنا</span>
+            </h1>
+
+            <p class="lead text-white-50 mb-0 mx-auto" style="max-width: 720px;">
+                اكتشف الدروس والرؤى وأفضل الممارسات للتطوير الحديث
+            </p>
+        </div>
+    </section>
+
+    <div class="blog-toolbar sticky-top">
+        <div class="container py-3">
+            <div class="row g-3 align-items-center">
+          
+                <div class="col-12 col-lg-4">
+                    <div class="position-relative">
+                        <input [(ngModel)]="search" (input)="applyFilters()" type="text"
+                            class="form-control input-dark ps-5" placeholder="ابحث في المقالات..." />
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    </div>
+                </div>
+
+            
+                <div class="col-12 col-lg-6">
+                    <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start">
+                        <button class="btn btn-chip" [class.active]="selectedCategory === 'ALL'"
+                            (click)="setCategory('ALL')">
+                            جميع المقالات
+                        </button>
+
+                        <button *ngFor="let c of categories" class="btn btn-chip"
+                            [class.active]="selectedCategory === c" (click)="setCategory(c)">
+                            {{ c }}
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-2 d-flex justify-content-center justify-content-lg-end">
+                    <div class="view-toggle">
+                        <button class="btn" [class.active]="view==='grid'" (click)="view='grid'">
+                            <i class="fa-solid fa-border-all"></i>
+                        </button>
+                        <button class="btn" [class.active]="view==='list'" (click)="view='list'">
+                            <i class="fa-solid fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="container py-5">
+        <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+            <p class="text-white-50 mb-0">
+                عرض <span class="fw-bold text-white">{{ filtered.length }}</span> مقالات
+            </p>
+        </div>
+
+
+        <div *ngIf="view==='grid'" class="row g-4">
+            <div class="col-12 col-md-6 col-lg-4" *ngFor="let p of paged">
+                <a class="post-card d-block text-decoration-none" [routerLink]="['/blogs', p.id]">
+                    <div class="post-img">
+                        <img [src]="p.image" [alt]="p.title" />
+                        <div class="img-grad"></div>
+                        <span class="cat-badge">{{ p.category }}</span>
+                    </div>
+
+                    <div class="p-4">
+                        <div class="d-flex align-items-center gap-2 small text-white-50 mb-2">
+                            <span><i class="fa-regular fa-clock me-1"></i>{{ p.readTime }}</span>
+                            <span class="dot"></span>
+                            <span>{{ p.date }}</span>
+                        </div>
+
+                        <h3 class="h5 text-white fw-black mb-2 clamp-2">
+                            {{ p.title }}
+                        </h3>
+
+                        <p class="text-white-50 mb-3 small clamp-2">
+                            {{ p.excerpt }}
+                        </p>
+
+                        <div
+                            class="d-flex align-items-center justify-content-between pt-3 border-top border-dark-subtle">
+                            <div class="d-flex align-items-center gap-2">
+                                <img class="avatar" [src]="p.author.avatar" [alt]="p.author.name" />
+                                <div>
+                                    <div class="text-white small fw-bold">{{ p.author.name }}</div>
+                                    <div class="text-white-50 small">{{ p.author.role }}</div>
+                                </div>
+                            </div>
+
+                            <span class="arrow-pill"><i class="fa-solid fa-arrow-left"></i></span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div *ngIf="view==='list'" class="vstack gap-3">
+            <a *ngFor="let p of paged" class="post-row text-decoration-none" [routerLink]="['/blogs', p.id]">
+                <div class="row g-0 align-items-stretch">
+                    <div class="col-12 col-md-4">
+                        <div class="post-row-img">
+                            <img [src]="p.image" [alt]="p.title" />
+                            <span class="cat-badge">{{ p.category }}</span>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-8">
+                        <div class="p-4">
+                            <div class="d-flex align-items-center gap-2 small text-white-50 mb-2">
+                                <span><i class="fa-regular fa-clock me-1"></i>{{ p.readTime }}</span>
+                                <span class="dot"></span>
+                                <span>{{ p.date }}</span>
+                            </div>
+
+                            <h3 class="h5 text-white fw-black mb-2 clamp-2">{{ p.title }}</h3>
+                            <p class="text-white-50 mb-3 clamp-2">{{ p.excerpt }}</p>
+
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div class="d-flex align-items-center gap-2">
+                                    <img class="avatar" [src]="p.author.avatar" [alt]="p.author.name" />
+                                    <span class="text-white-50 small">{{ p.author.name }}</span>
+                                </div>
+                                <span class="text-warning fw-bold small">اقرأ المقال <i
+                                        class="fa-solid fa-arrow-left ms-1"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="d-flex justify-content-center align-items-center gap-2 mt-5 flex-wrap">
+            <button class="btn btn-page" [disabled]="page===1" (click)="setPage(page-1)">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <button *ngFor="let n of pages" class="btn btn-page" [class.active]="n===page" (click)="setPage(n)">
+                {{ n }}
+            </button>
+
+            <button class="btn btn-page" [disabled]="page===pages.length" (click)="setPage(page+1)">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+        </div>
+
+        <p class="text-center text-white-50 small mt-2">
+            صفحة {{ page }} من {{ pages.length }}
+        </p>
+    </section>
+</main>

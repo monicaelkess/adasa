@@ -1,0 +1,118 @@
+
+    body {
+      background-color: #0a0a0a;
+      color: #e0e0e0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    }
+
+    .hero-bg {
+      background: #0a0a0a;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(38,38,38,0.5) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(38,38,38,0.5) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .glow-blob {
+      position: absolute;
+      bottom: 5rem;
+      left: 5rem;
+      width: 18rem;
+      height: 18rem;
+      background: rgba(234, 179, 8, 0.2); /* yellow-500/20 */
+      border-radius: 9999px;
+      filter: blur(100px);
+      opacity: 0.3;
+      z-index: 0;
+    }
+
+    .section-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      background: linear-gradient(to bottom right, #f97316, #eab308);
+      color: white;
+      font-size: 0.875rem;
+      font-weight: bold;
+      border-radius: 0.5rem;
+      margin-left: 0.75rem;
+    }
+
+    .icon-circle {
+      width: 4rem;
+      height: 4rem;
+      background: rgba(249, 115, 22, 0.1);
+      border: 1px solid rgba(249, 115, 22, 0.3);
+      border-radius: 1rem;
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .warning-box {
+      background: rgba(234, 179, 8, 0.1); /* yellow-500/10 */
+      border: 1px solid rgba(234, 179, 8, 0.2);
+      border-radius: 1rem;
+      padding: 1.5rem;
+    }
+
+    h1, h2 {
+      color: white;
+    }
+
+    .text-muted-light {
+      color: #a0a0a0;
+    }
+
+    .text-orange {
+      color: #f97316;
+    }
+
+    .text-yellow {
+      color: #eab308;
+    }
+
+    .text-yellow-light {
+      color: #facc15;
+    }
+
+    .prohibit-icon {
+      color: #f87171; /* red-400 */
+      flex-shrink: 0;
+      margin-top: 0.25rem;
+      width: 20px;
+      height: 20px;
+    }
+
+    .border-section {
+      border-top: 1px solid #262626;
+    }
+
+    ul.prohibit-list {
+      list-style: none;
+      padding-right: 0;
+    }
+
+    @media (max-width: 576px) {
+      .glow-blob {
+        width: 12rem;
+        height: 12rem;
+        bottom: 3rem;
+        left: 2rem;
+      }
+      h1 {
+        font-size: 2.25rem !important;
+      }
+    }

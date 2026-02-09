@@ -1,0 +1,120 @@
+.adasa-footer {
+  background: rgba(10, 10, 10, 0.95);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.brand-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #f97316, #f59e0b);
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  color: #0b0b0b;
+}
+
+.brand-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.brand-sub {
+  font-size: .9rem;
+  color: rgba(245, 158, 11, 0.9);
+}
+
+.brand-desc {
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.9;
+}
+
+.footer-title {
+  font-weight: 800;
+  margin-bottom: 14px;
+  position: relative;
+  display: inline-block;
+}
+
+.footer-title::after {
+  content: "";
+  position: absolute;
+  left: -48px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 2px;
+  background: rgba(245, 158, 11, 0.85);
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer-links li { margin-bottom: 10px; }
+
+.footer-links a {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.55);
+  transition: 0.2s ease;
+}
+.footer-links a:hover { color: #fff; }
+
+.disabled-link {
+  opacity: .35;
+  pointer-events: none;
+}
+
+.muted { color: rgba(255, 255, 255, 0.55); }
+.muted-link { color: rgba(255, 255, 255, 0.55); text-decoration: none; }
+.muted-link:hover { color: #fff; }
+
+.subscribe {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.adasa-input {
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(22, 22, 22, 0.95);
+  color: #fff;
+  padding: 14px 16px;
+}
+.adasa-input::placeholder { color: rgba(255, 255, 255, 0.35); }
+
+.adasa-subscribe-btn {
+  border-radius: 999px;
+  padding: 14px 22px;
+  font-weight: 900;
+  border: none;
+  color: #0b0b0b;
+  background: linear-gradient(90deg, #f97316, #f59e0b);
+  white-space: nowrap;
+}
+
+.social-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(22, 22, 22, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: 0.2s ease;
+}
+.social-btn:hover {
+  color: #fff;
+  background-color:  #f59e0b
+}
+
+.footer-hr {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.heart { color: #f97316; }

@@ -1,0 +1,48 @@
+<nav class="navbar navbar-expand-lg adasa-navbar fixed-top" dir="rtl">
+    <div class="container">
+
+
+        <a class="navbar-brand d-flex align-items-center gap-3 order-lg-1" routerLink="/">
+            <div class="brand-logo">
+                <img src="assets/images/logo.png" alt="Adasa" />
+            </div>
+            <div class="text-end">
+                <div class="fw-bold brand-title">عدسة</div>
+                <div class="brand-sub">عالم التصوير الفوتوغرافي</div>
+            </div>
+
+
+        </a>
+        <button class="navbar-toggler order-lg-2" type="button" data-bs-toggle="collapse" data-bs-target="#adasaNav"
+            aria-controls="adasaNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-center order-lg-2" id="adasaNav">
+            <div class="adasa-pill mt-3 mt-lg-0">
+                <a class="pill-link" routerLink="/" routerLinkActive="active"
+                    [routerLinkActiveOptions]="{ exact: true }">
+                    الرئيسية
+                </a>
+
+                <a class="pill-link" routerLink="/blogs" routerLinkActive="active">
+                    المدونة
+                </a>
+
+                <a class="pill-link" routerLink="/about" routerLinkActive="active">
+                    من نحن
+                </a>
+            </div>
+        </div>
+
+
+        <div class="d-flex align-items-center gap-3 order-lg-3">
+            <a class="btn adasa-cta" routerLink="/blogs">ابدأ القراءة</a>
+
+            <button class="btn adasa-icon-btn" type="button" aria-label="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </div>
+
+    </div>
+</nav>

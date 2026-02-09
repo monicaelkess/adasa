@@ -1,0 +1,80 @@
+<footer class="adasa-footer">
+    <div class="container py-5">
+        <div class="row g-4 align-items-start">
+
+            <!-- Right: Brand -->
+            <div class="col-lg-4 order-lg-1">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <div class="brand-badge">ع</div>
+                    <div>
+                        <div class="brand-title">عدسة</div>
+                        <div class="brand-sub">عالم التصوير الفوتوغرافي</div>
+                    </div>
+                </div>
+
+                <p class="brand-desc mb-4">
+                    مدونة متخصصة في فن التصوير الفوتوغرافي، نشارك معكم أسرار المحترفين ونصائح عملية
+                    لتطوير مهاراتكم.
+                </p>
+
+                <div class="d-flex gap-2 social">
+                    <a class="social-btn" href="https://www.x.com" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a class="social-btn" href="https://www.GitHub.com" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a class="social-btn" href="https://www.LinkedIn.com" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a class="social-btn" href="https://www.youtube.com" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+              
+                    
+                </div>
+            </div>
+
+            <!-- Center: Explore -->
+            <div class="col-6 col-lg-2 order-lg-2">
+                <div class="footer-title">استكشف</div>
+                <ul class="footer-links">
+                    <li><a routerLink="/">الرئيسية</a></li>
+                    <li><a routerLink="/blogs">المدونة</a></li>
+                    <li><a routerLink="/about">من نحن</a></li>
+                </ul>
+            </div>
+
+            <!-- Center: Categories -->
+            <div class="col-6 col-lg-2 order-lg-2">
+                <div class="footer-title">التصنيفات</div>
+                <ul class="footer-links">
+                    <li><a [routerLink]="['/blogs']" [queryParams]="{ category: 'إضاءة' }">إضاءة</a></li>
+                    <li><a [routerLink]="['/blogs']" [queryParams]="{ category: 'بورتريه' }">بورتريه</a></li>
+                    <li><a [routerLink]="['/blogs']" [queryParams]="{ category: 'مناظر طبيعية' }">مناظر طبيعية</a></li>
+                    <li><a [routerLink]="['/blogs']" [queryParams]="{ category: 'تقنيات' }">تقنيات</a></li>
+                </ul>
+            </div>
+
+            <!-- Left: Subscribe -->
+            <div class="col-lg-4 order-lg-3">
+                <div class="footer-title">ابقَ على اطلاع</div>
+                <p class="muted mb-3">
+                    اشترك للحصول على أحدث المقالات والتحديثات.
+                </p>
+
+                <form class="subscribe" (submit)="$event.preventDefault()">
+                    <input type="email" class="form-control adasa-input" placeholder="أدخل بريدك الإلكتروني" />
+                    <button class="btn adasa-subscribe-btn" type="submit">اشترك</button>
+                </form>
+            </div>
+
+        </div>
+
+        <hr class="footer-hr my-4" />
+
+        <!-- Bottom bar -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+            <div class="muted small">
+                © 2026 عدسة، صُنع بكل <span class="heart">♥</span> جميع الحقوق محفوظة.
+            </div>
+
+            <div class="d-flex gap-4 small">
+                <a class="muted-link" [routerLink]="['/privacy']">سياسة الخصوصية</a>
+                <a class="muted-link" [routerLink]="['/terms']">شروط الخدمة</a>
+            </div>
+        </div>
+    </div>
+</footer>

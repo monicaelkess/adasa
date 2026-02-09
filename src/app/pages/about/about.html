@@ -1,0 +1,191 @@
+<body>
+
+    <section class="relative py-5 py-md-5 py-lg-5 overflow-hidden hero-bg">
+        <div class="grid-overlay"></div>
+
+        <div class="glow-orange"></div>
+        <div class="glow-yellow"></div>
+
+        <div class="container position-relative text-center py-5">
+            <span class="section-label d-inline-flex align-items-center gap-2 mb-4">
+                <span class="pulse-dot"></span>
+                من نحن
+            </span>
+
+            <h1 class="display-4 display-md-3 display-lg-2 fw-bold text-white mb-4">
+                مهمتنا هي <span class="gradient-text">الإعلام والإلهام</span>
+            </h1>
+
+            <p class="lead text-neutral-400 mx-auto mb-5" style="max-width: 48rem; line-height: 1.7;">
+                مدونة متخصصة في فن التصوير الفوتوغرافي، نشارك معكم أسرار المحترفين ونصائح عملية لتطوير مهاراتكم. نحن
+                شغوفون بمشاركة المعرفة ومساعدة المصورين على تنمية مهاراتهم من خلال محتوى عالي الجودة.
+            </p>
+
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 justify-content-center">
+                <div class="col">
+                    <div
+                        class="glass-card p-4 p-md-5 text-center h-100 d-flex flex-column align-items-center justify-content-center">
+                        <i class="fa-solid fa-users fa-2x text-orange mb-3"></i>
+                        <div class="fs-2 fw-bold gradient-text mb-1">+2 مليون</div>
+                        <div class="text-secondary small">قارئ شهرياً</div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div
+                        class="glass-card p-4 p-md-5 text-center h-100 d-flex flex-column align-items-center justify-content-center">
+                        <i class="fa-solid fa-newspaper fa-2x text-orange mb-3"></i>
+                        <div class="fs-2 fw-bold gradient-text mb-1">+500</div>
+                        <div class="text-secondary small">مقالة منشورة</div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div
+                        class="glass-card p-4 p-md-5 text-center h-100 d-flex flex-column align-items-center justify-content-center">
+                        <i class="fa-solid fa-pen-nib fa-2x text-orange mb-3"></i>
+                        <div class="fs-2 fw-bold gradient-text mb-1">+50</div>
+                        <div class="text-secondary small">كاتب خبير</div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div
+                        class="glass-card p-4 p-md-5 text-center h-100 d-flex flex-column align-items-center justify-content-center">
+                        <i class="fa-solid fa-book-open fa-2x text-orange mb-3"></i>
+                        <div class="fs-2 fw-bold gradient-text mb-1">+15</div>
+                        <div class="text-secondary small">تصنيف</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="section-bg py-5 py-md-5">
+        <div class="container" style="max-width: 80rem;">
+            <div class="text-center mb-5 mb-md-5">
+                <h2 class="h2 fw-bold text-white mb-3 d-flex align-items-center justify-content-center">
+                    <span class="gradient-bar bar-orange-yellow"></span>
+                    قيمنا
+                    <span class="gradient-bar bar-yellow-orange"></span>
+                </h2>
+                <p class="lead text-secondary mx-auto" style="max-width: 32rem;">
+                    المبادئ التي توجه كل ما نقوم بإنشائه
+                </p>
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+                <!-- Card 1 -->
+                <div class="col">
+                    <div class="value-card">
+                        <i class="fa-solid fa-bullseye value-icon d-block mx-auto text-center"></i>
+                        <h3 class="value-title">الجودة أولاً</h3>
+                        <p class="value-desc">محتوى مدروس ومكتوب بخبرة</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="col">
+                    <div class="value-card">
+                        <i class="fa-solid fa-bolt value-icon d-block mx-auto text-center"></i>
+                        <h3 class="value-title">تركيز عملي</h3>
+                        <p class="value-desc">أمثلة واقعية يمكنك تطبيقها اليوم</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="col">
+                    <div class="value-card">
+                        <i class="fa-solid fa-handshake value-icon d-block mx-auto text-center"></i>
+                        <h3 class="value-title">المجتمع</h3>
+                        <p class="value-desc">تعلم مع آلاف المصورين</p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="col">
+                    <div class="value-card">
+                        <i class="fa-solid fa-arrows-rotate value-icon d-block mx-auto text-center"></i>
+                        <h3 class="value-title">دائماً محدث</h3>
+                        <p class="value-desc">أحدث الاتجاهات وأفضل الممارسات</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section class="team-section" *ngIf="!loading">
+        <div class="container">
+
+            <!-- Header -->
+            <div class="section-head text-center mb-5">
+                <span class="section-label">{{ data.subtitle }}</span>
+                <h2 class="section-title">{{ data.title }}</h2>
+                <p class="section-desc">{{ data.description }}</p>
+            </div>
+
+            <!-- Grid -->
+            <div class="team-grid">
+                <article class="team-card" *ngFor="let m of members">
+
+                    <div class="avatar-wrap">
+                        <img class="avatar" [src]="m.image" [alt]="m.name" />
+                        <span *ngIf="m.verified" class="verified">✔</span>
+                    </div>
+
+                    <h3 class="name">{{ m.name }}</h3>
+                    <p class="role">{{ m.role }}</p>
+
+                    <div class="social">
+                        <a *ngIf="m.social?.x" class="social-btn is-x" [href]="m.social?.x" aria-label="X"><i class="fab fa-twitter"></i></a>
+
+                        <a *ngIf="m.social?.github" class="social-btn is-gh" [href]="m.social?.github"
+                            aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+
+                        <a *ngIf="m.social?.linkedin" class="social-btn is-in" [href]="m.social?.linkedin"
+                            aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+
+                </article>
+            </div>
+
+        </div>
+    </section>
+
+
+
+
+
+    <section class="cta-section position-relative">
+        <div class="glow-blob-1"></div>
+        <div class="glow-blob-2"></div>
+
+        <div class="container position-relative text-center" style="max-width: 64rem;">
+            <h2 class="display-5 display-md-4 fw-bold text-white mb-4">
+                لديك أسئلة؟ دعنا نتحدث!
+            </h2>
+
+            <p class="lead text-white opacity-80 mb-5 mx-auto" style="max-width: 32rem;">
+                نحب أن نسمع منك. سواء كان لديك سؤال حول محتوانا، أو تريد المساهمة، أو تريد فقط إلقاء التحية، لا تتردد في
+                التواصل.
+            </p>
+
+            <div class="d-flex flex-column flex-sm-row justify-content-center gap-3 gap-sm-4">
+                <a href="mailto:hello@adasah.com" class="btn btn-primary-cta d-inline-flex align-items-center gap-2">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                    تواصل معنا
+                </a>
+
+                <a href="/blog" class="btn btn-outline-cta">
+                    تصفح المقالات
+                </a>
+            </div>
+        </div>
+    </section>
+</body>
